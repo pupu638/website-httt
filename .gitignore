@@ -1,0 +1,39 @@
+# Dependencies and generated local files
+node_modules/
+/tmp/
+/outputs/
+coverage/
+*.log
+*.tmp
+*.transaction
+.DS_Store
+Thumbs.db
+
+# Credentials and machine-specific configuration
+.env
+.env.*
+!.env.example
+!.env.local-mail.example
+*.pem
+*.key
+/.aws/
+/supabase/.temp/
+/supabase/.branches/
+
+# Personal accounts, password-reset links and operational history
+/data/accounts/
+/data/history/
+/data/tasks/active/
+/data/tasks/history/
+/data/tasks/imports/
+/data/warehouse/history/
+/data/outputs/**
+!/data/outputs/README.md
+/data/agv/**/dispatches.json
+
+# Uploaded files are runtime data, not source code
+/uploads/**
+!/uploads/README.md
+
+# Project assignment documents are not needed to run the website
+/*.xlsx

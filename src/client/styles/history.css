@@ -1,0 +1,73 @@
+/* Trang Lịch sử hệ thống — dùng bộ màu chung (--orange, --green, --blue, --amber, --red, --purple) */
+.history-filter { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 14px; padding: 16px 18px; margin-bottom: 14px; align-items: end; }
+.history-filter label { display: grid; gap: 5px; font-size: 11px; font-weight: 600; color: #69747e; }
+.history-filter select, .history-filter input { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #e1e6ec; border-radius: 8px; background: #fff; color: var(--ink); font-size: 13px; }
+.history-filter select:focus, .history-filter input:focus { outline: 2px solid #f4513240; border-color: var(--orange); }
+.history-search { grid-column: span 4; }
+.history-filter-actions { grid-column: span 2; display: flex; gap: 8px; justify-content: flex-end; }
+
+.history-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.history-card { text-align: left; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; padding: 14px 16px; display: grid; gap: 4px; transition: .15s; }
+.history-card:hover { border-color: #f4513255; }
+.history-card.selected { border-color: var(--orange); background: #fff8f6; }
+.history-card span { font-size: 11px; color: #69747e; font-weight: 600; }
+.history-card b { font: 800 26px Manrope, sans-serif; color: var(--ink); }
+.history-card small { color: var(--muted); font-size: 11px; }
+.history-card.has-failure small { color: #b42318; }
+
+.history-chart-panel { margin-bottom: 14px; }
+.history-legend { display: flex; gap: 14px; font-size: 11px; color: #69747e; }
+.history-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; }
+.shift-morning { background: var(--amber); }
+.shift-afternoon { background: var(--blue); }
+.shift-off { background: #b9c0c9; }
+.history-chart { display: grid; grid-template-columns: repeat(24, 1fr); gap: 4px; align-items: end; height: 120px; padding: 14px 18px 0; }
+.history-bar { display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 4px; text-align: center; }
+.history-bar-fill { align-self: end; min-height: 2px; border-radius: 4px 4px 0 0; width: 100%; }
+.history-bar small { font-size: 9px; color: var(--muted); }
+.history-bar-morning .history-bar-fill { background: var(--amber); }
+.history-bar-afternoon .history-bar-fill { background: var(--blue); }
+.history-bar-off .history-bar-fill { background: #b9c0c9; }
+.history-bar-empty .history-bar-fill { opacity: .35; }
+
+.history-table { min-width: 900px; }
+.history-table tbody tr.history-row { cursor: pointer; }
+.history-table tbody tr.history-row:hover { background: #fafbfc; }
+.history-time b, .history-actor b { display: block; font-weight: 600; }
+.history-time small, .history-actor small { color: var(--muted); font-size: 10px; }
+.history-chip { display: inline-block; margin: 2px 4px 2px 0; padding: 3px 7px; border-radius: 6px; background: #f3f5f7; color: #4a5560; font-size: 10px; white-space: nowrap; }
+.history-summary-text { display: block; margin-bottom: 3px; color: var(--ink); }
+.history-pill { display: inline-block; border-radius: 20px; padding: 5px 9px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.history-pill.cat-auth { color: #5b45b8; background: #efebfb; }
+.history-pill.cat-task { color: #2d5fc4; background: #e8f0fd; }
+.history-pill.cat-movement { color: #1c7b54; background: #e7f6ee; }
+.history-pill.cat-matching { color: #a65e00; background: #fff2dc; }
+.history-status { display: inline-block; border-radius: 20px; padding: 5px 9px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.history-status.success { color: #1c7b54; background: #e7f6ee; }
+.history-status.failure { color: #b42318; background: #feeceb; }
+.history-detail td { background: #fafbfc; padding: 14px 18px; }
+.history-detail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 18px; }
+.history-detail-grid div { display: grid; gap: 2px; }
+.history-detail-grid small { color: var(--muted); font-size: 10px; }
+.history-detail-grid span { font-size: 12px; word-break: break-word; }
+.history-error { margin: 0 18px 12px; padding: 10px 12px; border-radius: 8px; background: #feeceb; color: #b42318; }
+.history-empty { text-align: center; padding: 28px; color: #8a94a6; }
+#historyPager { display: flex; gap: 6px; }
+#historyPager button { min-width: 32px; padding: 6px 9px; border: 1px solid #e1e6ec; border-radius: 7px; background: #fff; }
+#historyPager button.current { background: var(--orange); border-color: var(--orange); color: #fff; }
+#historyPager button:disabled { opacity: .45; cursor: default; }
+
+@media (max-width: 1100px) {
+  .history-filter { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .history-search { grid-column: span 3; }
+  .history-filter-actions { grid-column: span 3; }
+}
+
+/* Lịch sử thực tế / mô phỏng: hai kho tách biệt */
+.history-scope { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 14px; background: #fff; border: 1px solid #e1e6ec; border-radius: 10px; }
+.history-scope button { border: 0; background: transparent; padding: 8px 16px; border-radius: 7px; font-weight: 600; font-size: 13px; color: #69747e; }
+.history-scope button.active { background: var(--orange); color: #fff; box-shadow: 0 4px 10px #f4513230; }
+.history-pill.cat-alert { color: #b3261e; background: #fdeceb; }
+.history-pill.cat-incident { color: #8a2a6b; background: #fbeaf5; }
+.history-pill.cat-session { color: #4a5568; background: #edf0f4; }
+.history-pill.cat-route { color: #0e7490; background: #e0f4f8; }

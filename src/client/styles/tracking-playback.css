@@ -1,0 +1,95 @@
+.tracking-playback-controls{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.fault-scenario-preview{margin-top:12px;padding:14px 16px;border:1px solid #d6e1eb;border-radius:10px;background:#f6f9fc;color:#354a5d;font-size:13px;line-height:1.5}
+.fault-scenario-preview strong{display:block;color:#213b53;margin-bottom:4px}
+.fault-scenario-preview p{margin:0 0 8px}
+.fault-scenario-preview a{color:#1765ab;font-weight:700}
+.fault-scenario-preview .preview-note{font-size:12px;color:#6c7985}
+.incident-panel{padding:18px;margin-top:16px}.incident-panel label{display:block;margin:10px 0}.incident-panel textarea{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #cbd8e3;border-radius:7px;font:inherit}.incident-entry{padding:12px 0;border-top:1px solid #e2e9ef}.incident-entry p{margin:5px 0 8px}.incident-panel #incidentMessage{color:#205c88;font-weight:700}
+.incident-entry input,.incident-entry select{max-width:100%;padding:8px;margin:5px;border:1px solid #cbd8e3;border-radius:7px}.incident-entry button{margin:4px}.incident-entry .report-notice{padding:8px;background:#eef6ff;color:#205c88;border-radius:6px}.incident-entry .report-photo-list{display:flex;gap:6px;flex-wrap:wrap}.incident-entry .report-photo-list button{font-size:11px}.incident-entry details{margin-top:6px;font-size:13px}.incident-entry details p{margin:4px 0;white-space:pre-wrap}.incident-entry summary,#batteryHealth summary{cursor:pointer;color:#205c88;font-weight:700}
+.warehouse-map-svg .map-route.traffic-blocked{stroke:#e03131;stroke-width:9;stroke-dasharray:10 7;marker-end:none}
+.tracking-playback-controls #trackingClock{font-size:11px;font-weight:800;color:#384650;white-space:nowrap;margin-right:4px}
+.tracking-row{gap:8px}
+.tracking-row .fleet-info{min-width:0}
+.tracking-row .fleet-info small{white-space:normal;line-height:1.35}
+.tracking-row .fleet-icon{font-size:10px;font-weight:800;color:#42566a}
+.tracking-row .battery{font-weight:800;color:#40525d;white-space:nowrap}
+.alerts-panel .alert-item[hidden]{display:none}
+.playback-state{font-size:9px;font-weight:700;white-space:normal;text-align:right;max-width:72px}
+.playback-state.state-idle{color:#18845d}
+.playback-state.state-working{color:#397bd0}
+.playback-state.state-charging{color:#b17812}
+.playback-state.state-fault,.playback-state.state-maintenance{color:#d64f47}
+.playback-state.state-paused{color:#8a629c}
+.warehouse-map-svg .agv-active-route{stroke:#4289de;stroke-width:4;stroke-linecap:round;opacity:.68;pointer-events:none}
+.warehouse-map-svg .agv-active-route[data-route-agv-id="AGV-02"]{stroke:#27a485}
+.warehouse-map-svg .agv-active-route[data-route-agv-id="AGV-04"]{stroke:#d46a69}
+.warehouse-map-svg .agv-active-route[data-route-agv-id="AGV-05"]{stroke:#9a75c4}
+.warehouse-map-svg .agv-symbol[data-operating-state="working"] .agv-body{stroke:#397bd0}
+.warehouse-map-svg .agv-symbol[data-operating-state="working"] .agv-arrow{fill:#397bd0}
+.warehouse-map-svg .agv-symbol[data-operating-state="charging"] .agv-body{stroke:#c38b19}
+.warehouse-map-svg .agv-symbol[data-operating-state="charging"] .agv-arrow{fill:#c38b19}
+.warehouse-map-svg .agv-symbol[data-operating-state="fault"] .agv-body,
+.warehouse-map-svg .agv-symbol[data-operating-state="maintenance"] .agv-body{stroke:#d64f47;stroke-width:3.5}
+.warehouse-map-svg .agv-symbol[data-operating-state="fault"] .agv-arrow,
+.warehouse-map-svg .agv-symbol[data-operating-state="maintenance"] .agv-arrow{fill:#d64f47}
+.warehouse-map-svg .fault-ring{fill:none;stroke:#e03131;stroke-width:3;stroke-dasharray:4 3;animation:fault-pulse 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes fault-pulse{50%{opacity:.35}}
+.warehouse-map-svg .agv-symbol[data-operating-state="paused"] .agv-body{stroke:#8a629c}
+.warehouse-map-svg .agv-symbol[data-operating-state="paused"] .agv-arrow{fill:#8a629c}
+.tracking-playback-controls .tracking-smooth{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#4a5a66;white-space:nowrap;cursor:pointer}
+.playback-state.state-offline{color:#8d98a1}
+.tracking-row.link-down{opacity:.75}
+.warehouse-map-svg .agv-symbol[data-connection="stale"],
+.warehouse-map-svg .agv-symbol[data-connection="offline"],
+.warehouse-map-svg .agv-symbol[data-connection="unknown"]{opacity:.55}
+.warehouse-map-svg .agv-symbol[data-connection="stale"] .agv-body,
+.warehouse-map-svg .agv-symbol[data-connection="offline"] .agv-body,
+.warehouse-map-svg .agv-symbol[data-connection="unknown"] .agv-body{stroke:#8d98a1;stroke-dasharray:4 3}
+.warehouse-map-svg .agv-symbol[data-connection="stale"] .agv-arrow,
+.warehouse-map-svg .agv-symbol[data-connection="offline"] .agv-arrow,
+.warehouse-map-svg .agv-symbol[data-connection="unknown"] .agv-arrow{fill:#8d98a1}
+.warehouse-map-svg .agv-label[data-connection="stale"],
+.warehouse-map-svg .agv-label[data-connection="offline"],
+.warehouse-map-svg .agv-label[data-connection="unknown"]{fill:#8d98a1;font-style:italic}
+.warehouse-map-svg .agv-symbol[data-alert-level="warning"] .agv-body{stroke:#d99214;stroke-width:4}
+.warehouse-map-svg .agv-symbol[data-alert-level="critical"] .agv-body{stroke:#d92d20;stroke-width:5}
+.warehouse-map-svg .agv-symbol[data-position-unverified="true"]{opacity:.55}
+.tracking-alerts-panel{margin-top:16px;padding:18px}
+.tracking-alerts-panel .panel-heading{margin-bottom:12px}
+#trackingAlertCount{font-size:12px;color:#9a3d20;white-space:nowrap}
+.tracking-alert-list{display:grid;gap:9px}
+.tracking-alert-list>p{margin:0;color:#66788a;font-size:13px}
+.tracking-alert{border:1px solid #efd7a7;border-left:5px solid #d99214;border-radius:8px;padding:11px 13px;background:#fffaf0}
+.tracking-alert.critical{border-color:#efb8b4;border-left-color:#d92d20;background:#fff5f4}
+.tracking-alert.telemetry-stale{border-style:dashed;opacity:.7}
+.tracking-alert-stale-note{padding:9px 11px;background:#fff3df;border-radius:7px;color:#75490a!important}
+.tracking-alert b{display:block;color:#713b16;font-size:13px}
+.tracking-alert.critical b{color:#a52820}
+.tracking-alert p{margin:5px 0;font-size:12px;color:#394b5e}
+.tracking-alert small{display:block;font-size:11px;color:#68798a}
+.tracking-alert button{margin-top:8px}
+#view-tracking.telemetry-unavailable .warehouse-map-svg .agv-symbol,
+#view-overview.telemetry-unavailable .warehouse-map-svg .agv-symbol{opacity:.55}
+#view-tracking.telemetry-unavailable .warehouse-map-svg .agv-label,
+#view-overview.telemetry-unavailable .warehouse-map-svg .agv-label{fill:#8d98a1;font-style:italic}
+@media(max-width:760px){.tracking-playback-controls{justify-content:flex-start}.tracking-playback-controls #trackingClock{width:100%}}
+
+.simulation-layout>.tracking-alerts-panel{grid-column:1/-1;margin-top:0}
+
+/* Mô phỏng: nhãn AGV to và đậm hơn để dễ theo dõi trên sơ đồ. */
+.warehouse-map[data-map-context="simulation"] .warehouse-map-svg .agv-label{font-size:19px;font-weight:700}
+
+/* Biên bản hiện trường: form gửi một lần và bản chỉ đọc sau khi gửi. */
+.scene-report-form h3,.scene-report-view h3{margin:14px 0 4px;font-size:15px}.scene-report-form .scene-hint{margin:0 0 6px;font-size:12px;color:#5b6b78}.scene-report-form input[type=file]{display:block;margin-top:6px;font-size:12px}.scene-report-form select{width:100%;max-width:100%}
+.scene-report-view{margin:10px 0;padding:10px 12px;background:#f6f9fc;border:1px solid #dbe5ee;border-radius:8px}.scene-report-view p{margin:4px 0;white-space:pre-wrap}.scene-report-view small{color:#5b6b78}
+
+/* Tab con của trang Mô phỏng */
+.sim-tabs{display:flex;gap:6px;margin:4px 0 16px;border-bottom:1px solid #dbe5ee}.sim-tabs button{border:0;background:none;padding:10px 16px;font:inherit;font-weight:600;color:#5b6b78;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}.sim-tabs button.active{color:#e8542c;border-bottom-color:#e8542c}.sim-tabs button:hover{color:#1f2d3a}
+.sim-motor-fault textarea{display:block;width:100%;margin:8px 0}.sim-motor-fault textarea.hidden,.sim-motor-fault .button.hidden,.sim-motor-fault.hidden{display:none}.sim-plan-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.sim-plan-message:empty{display:none}.sim-plan-panel{min-width:0}.sim-plan-result td:last-child{white-space:normal;min-width:220px}.sim-tab-pane.hidden{display:none}.sim-task-panel,.sim-match-panel{padding:18px;margin-bottom:16px}.sim-task-panel td,.sim-task-panel th{padding:9px 10px;text-align:left}.sim-task-interrupted{color:#c0392b;font-weight:600}.sim-task-reassigned,.sim-task-in_progress{color:#205c88;font-weight:600}.sim-task-completed{color:#1e8449;font-weight:600}.sim-task-queued,.sim-task-held,.sim-task-waiting_road{color:#b9770e;font-weight:600}.sim-task-reserved{color:#5b6b78;font-weight:600}
+.sim-match-block{margin:6px 0 14px}.sim-match-block h3{font-size:15px;margin:8px 0}.sim-match-block ul{margin:4px 0 0 18px}.sim-rematch{padding:12px 14px;background:#f6f9fc;border:1px solid #dbe5ee;border-radius:8px}.sim-candidates{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}.sim-candidates td{padding:6px 8px;border-bottom:1px solid #e2e9ef}.sim-candidates thead td{font-weight:700;color:#5b6b78;font-size:12px}.sim-candidates tr.chosen{background:#eaf6ee;font-weight:600}.sim-note{font-size:13px;color:#5b6b78}
+
+.sim-plan-actions button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+.sim-plan-actions button:disabled:hover{border-color:#e5e8eb;color:#56616c}
+.sim-plan-actions .button-primary:disabled:hover{background:var(--orange);color:white}
+
+#trackingReset[hidden] { display: none; }

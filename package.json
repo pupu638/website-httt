@@ -1,0 +1,18 @@
+{
+  "name": "agv-fleet-management",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "description": "AGV fleet monitoring and simulation demo",
+  "scripts": {
+    "start": "node src/server/start.js",
+    "start:local": "node tools/start-local.js",
+    "start:local:email": "node tools/start-local.js --email",
+    "mail:local": "node tools/read-local-mail.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "munkres": "^2.1.1",
+    "xlsx": "0.18.5"
+  }
+}

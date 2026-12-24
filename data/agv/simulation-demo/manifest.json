@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.0",
+  "run_id": "SIM-WAREHOUSE-01-10MIN-2S",
+  "source": "simulation",
+  "display_timezone": "Asia/Bangkok",
+  "telemetry_columns": [
+    "run_id",
+    "msg_id",
+    "seq",
+    "timestamp",
+    "elapsed_s",
+    "received_at",
+    "latency_ms",
+    "link_status",
+    "source",
+    "agv_id",
+    "map_id",
+    "map_version",
+    "x_m",
+    "y_m",
+    "heading_deg",
+    "position_accuracy_m",
+    "current_node_id",
+    "current_edge_id",
+    "edge_progress",
+    "next_node_id",
+    "speed_mps",
+    "distance_traveled_m",
+    "battery_soc_pct",
+    "battery_energy_wh",
+    "battery_voltage_v",
+    "battery_current_a",
+    "battery_temp_c",
+    "operating_state",
+    "fault_code",
+    "task_id",
+    "task_phase",
+    "load_state",
+    "payload_kg",
+    "estimated_free_in_s",
+    "route_id",
+    "route_version",
+    "destination_node_id",
+    "route_remaining_m",
+    "route_eta_s"
+  ],
+  "link_loss": {
+    "AGV-01": [
+      92,
+      110
+    ]
+  },
+  "start_at": "2026-12-01T02:00:00.000Z",
+  "end_at": "2026-12-01T02:10:00.000Z",
+  "duration_s": 600,
+  "sample_interval_s": 2,
+  "agv_count": 5,
+  "telemetry_rows": 1505,
+  "route_step_rows": 184,
+  "event_rows": 55,
+  "map_id": "WAREHOUSE-01",
+  "map_version": 5,
+  "agv_config": "../agvs.xlsx",
+  "map_file": "../../warehouse/maps/warehouse-01.json",
+  "files": [
+    "telemetry.jsonl",
+    "route_steps.jsonl",
+    "events.jsonl"
+  ],
+  "scenario_tasks": [
+    {
+      "task_id": "SIM-TASK-101",
+      "agv_id": "AGV-01",
+      "from": "A-01",
+      "to": "D1-01",
+      "payload_kg": 100
+    },
+    {
+      "task_id": "SIM-TASK-102",
+      "agv_id": "AGV-02",
+      "from": "D-03",
+      "to": "D2-01",
+      "payload_kg": 120
+    },
+    {
+      "task_id": "SIM-TASK-104",
+      "agv_id": "AGV-04",
+      "from": "E-05",
+      "to": "D1-03",
+      "payload_kg": 60
+    },
+    {
+      "task_id": "SIM-TASK-105",
+      "agv_id": "AGV-05",
+      "from": "D-03",
+      "to": "E-08",
+      "payload_kg": 95
+    }
+  ],
+  "assumptions": {
+    "route_speed_factor": 0.9,
+    "battery_model": "D2 Wh/m by payload plus idle W; charge power limited by D2 and D3 station",
+    "no_traffic_reservation": true,
+    "simulation_tasks_are_separate_from_imported_tasks": true
+  }
+}

@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: agvs-information-system
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: AGV_STORAGE
+        value: supabase
+      - key: SUPABASE_URL
+        value: https://blzrdhpuhwapvjkyoblw.supabase.co
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: AGV_BOOTSTRAP_ADMIN_USERNAME
+        sync: false
+      - key: AGV_BOOTSTRAP_ADMIN_PASSWORD
+        sync: false

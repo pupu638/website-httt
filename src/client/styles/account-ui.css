@@ -1,0 +1,16 @@
+.account-dialog { border: 0; border-radius: 16px; padding: 24px; width: min(440px, 92vw); box-shadow: 0 20px 60px #0003; }
+.account-dialog::backdrop { background: #18253a99; }
+.account-dialog form { display: grid; gap: 12px; }
+.account-dialog label { display: grid; gap: 5px; font-size: 14px; }
+.account-dialog input, .account-dialog select, .account-dialog textarea { padding: 9px; border: 1px solid #ccd3dd; border-radius: 8px; }
+.account-dialog label[hidden] { display: none; }
+.account-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.help-dialog ol { display: grid; gap: 10px; margin: 14px 0 18px; padding-left: 20px; font-size: 14px; line-height: 1.5; }
+button.help-card { width: 100%; text-align: left; font-family: inherit; color: inherit; cursor: pointer; }
+.notification { position: relative; border: 0; background: none; font-size: 16px; cursor: pointer; }
+.notification i { position: absolute; top: 0; right: 2px; width: 8px; height: 8px; border-radius: 50%; background: #e5484d; }
+.notification i[hidden] { display: none; }
+#memberRows button { margin: 2px; }
+.account-dialog textarea { font: inherit; resize: vertical; }
+#accountError, .account-form-error { color: #b3261e; min-height: 1em; }
+#approvedRows button { margin: 2px; }
