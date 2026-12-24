@@ -11,8 +11,7 @@ const dir = path.resolve(__dirname, '..', 'data', 'agv', 'fault-scenarios');
 const cases = {
   shelf_collision: 'SHELF_COLLISION',
   battery_depleted: 'BATTERY_DEPLETED',
-  cargo_dropped: 'CARGO_DROPPED',
-  person_collision: 'PERSON_COLLISION'
+  cargo_dropped: 'CARGO_DROPPED'
 };
 
 for (const [id, code] of Object.entries(cases)) {

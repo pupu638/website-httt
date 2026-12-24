@@ -17,8 +17,7 @@
     ['basic','Vận chuyển cơ bản','Phiên mô phỏng riêng của tài khoản.'],
     ['shelf_collision','AGV va vào kệ','10 nhiệm vụ được ghép ngay cho 5 AGV; AGV-02 lấy 120 kg hàng tại D-03 rồi va vào kệ D trên E-015 và dừng.'],
     ['battery_depleted','AGV hết pin giữa chừng','10 nhiệm vụ (mặc định hoặc file tự nhập) được ghép sẵn cho 5 AGV; AGV-02 hết pin trên đường giao, nhân viên mang pin ra thay tại chỗ.'],
-    ['cargo_dropped','AGV rớt hàng giữa đường','5 AGV rời trạm; AGV-02 nhận hàng tại D-03, rớt 120 kg hàng trên E-015 và dừng.'],
-    ['person_collision','AGV va vào người','Dataset đã chuẩn bị, chưa phát lại.']
+    ['cargo_dropped','AGV rớt hàng giữa đường','5 AGV rời trạm; AGV-02 nhận hàng tại D-03, rớt 120 kg hàng trên E-015 và dừng.']
   ];
   select.replaceChildren(...scenarios.map(([id,label])=>new Option(label,id)));
   const preview=document.createElement('div');preview.className='fault-scenario-preview';controls.after(preview);

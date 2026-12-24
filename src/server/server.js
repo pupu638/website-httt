@@ -613,7 +613,7 @@ const server = http.createServer(persistence.wrapHandler(async (req, res) => {
       }
       const scenarioDownload = url.pathname.match(/^\/api\/simulation\/scenarios\/([a-z_]+)\/download$/);
       if (req.method === 'GET' && scenarioDownload) {
-        const allowed = new Set(['shelf_collision', 'battery_depleted', 'cargo_dropped', 'person_collision']);
+        const allowed = new Set(['shelf_collision', 'battery_depleted', 'cargo_dropped']);
         const id = scenarioDownload[1];
         if (!allowed.has(id)) return send(res, 404, { error: 'Không có dataset này.' });
         const filename = path.join(AGV_DATA_DIR, 'fault-scenarios', `${id}.xlsx`);

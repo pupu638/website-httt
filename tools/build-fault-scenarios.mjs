@@ -28,67 +28,16 @@ const scenarios = [
   { id: 'battery_depleted', label: 'AGV hết pin giữa chừng', code: 'BATTERY_DEPLETED', severity: 'high',
     description: 'AGV-02 hết pin giữa tuyến giao hàng; dừng tại E-015 và chờ cứu hộ hoặc thay pin.' },
   { id: 'cargo_dropped', label: 'Hàng bị rớt, AGV dừng', code: 'CARGO_DROPPED', severity: 'high',
-    description: 'Hàng 120 kg rơi khỏi AGV-02; xe dừng tại E-015, hàng cần được kiểm tra và thu hồi.' },
-  { id: 'person_collision', label: 'AGV va vào người', code: 'PERSON_COLLISION', severity: 'critical',
-    description: 'Phát hiện va chạm với người tại E-015; AGV-02 dừng khẩn cấp và chờ nhân viên xác minh an toàn.' }
+    description: 'Hàng 120 kg rơi khỏi AGV-02; xe dừng tại E-015, hàng cần được kiểm tra và thu hồi.' }
 ];
 
-function excelColumn(index) {
-  let value = index + 1, name = '';
-  while (value) { value--; name = String.fromCharCode(65 + value % 26) + name; value = Math.floor(value / 26); }
-  return name;
-}
-
-// Không có @oai/artifact-tool (máy thường không cài) thì xuất Excel bằng SheetJS, không định dạng màu.
-const artifactTool = await import('@oai/artifact-tool').catch(() => null);
-function createWorkbook() {
-  if (artifactTool) return artifactTool.Workbook.create();
-  const book = XLSX.utils.book_new();
-  return { sheetjs: book, recalculate() {} };
-}
-async function saveWorkbook(workbook, output) {
-  if (!workbook.sheetjs) return (await artifactTool.SpreadsheetFile.exportXlsx(workbook)).save(output);
-  XLSX.writeFile(workbook.sheetjs, output);
-}
-
 function writeSheet(workbook, name, headers, rows) {
-  if (workbook.sheetjs) {
-    const aoa = [headers, ...rows.map(row => headers.map(key => {
-      const value = row[key] ?? null;
-      return value !== null && ['timestamp', 'received_at', 'planned_at'].includes(key)
-        ? Date.parse(value) / 86400000 + 25569 : value;
-    }))];
-    XLSX.utils.book_append_sheet(workbook.sheetjs, XLSX.utils.aoa_to_sheet(aoa), name);
-    return null;
-  }
-  const sheet = workbook.worksheets.add(name);
-  sheet.showGridLines = false;
-  const end = excelColumn(headers.length - 1);
-  const width = `${end}${rows.length + 1}`;
-  sheet.getRange(`A1:${end}1`).values = [headers];
-  // Smaller writes keep the authoring runtime bounded for 1,505 × 39 cells.
-  for (let start = 0; start < rows.length; start += 100) {
-    const batch = rows.slice(start, start + 100).map(row => headers.map(key => {
-      const value = row[key] ?? null;
-      return value !== null && ['timestamp', 'received_at', 'planned_at'].includes(key)
-        ? Date.parse(value) / 86400000 + 25569 : value;
-    }));
-    sheet.getRange(`A${start + 2}:${end}${start + batch.length + 1}`).values = batch;
-  }
-  sheet.getRange(`A1:${width}`).format.font = { name: 'Helvetica Neue', size: 10 };
-  sheet.getRange(`A1:${end}1`).format.fill = '#24415C';
-  sheet.getRange(`A1:${end}1`).format.font = { name: 'Helvetica Neue', size: 10, bold: true, color: '#FFFFFF' };
-  sheet.getRange(`A1:${end}1`).format.rowHeight = 28;
-  sheet.getRange(`A:${end}`).format.columnWidth = 18;
-  for (const [index, header] of headers.entries()) {
-    if (['timestamp', 'received_at', 'planned_at'].includes(header)) {
-      const letter = excelColumn(index);
-      sheet.getRange(`${letter}2:${letter}${rows.length + 1}`).format.numberFormat = 'yyyy-mm-dd hh:mm:ss';
-      sheet.getRange(`${letter}:${letter}`).format.columnWidth = 23;
-    }
-  }
-  sheet.freezePanes.freezeRows(1);
-  return sheet;
+  const aoa = [headers, ...rows.map(row => headers.map(key => {
+    const value = row[key] ?? null;
+    return value !== null && ['timestamp', 'received_at', 'planned_at'].includes(key)
+      ? Date.parse(value) / 86400000 + 25569 : value;
+  }))];
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(aoa), name);
 }
 
 const selected = process.argv[2];
@@ -174,7 +123,7 @@ for (const scenario of scenarios) {
     scenario_tasks: manifest.scenario_tasks.filter(task => task.agv_id !== 'AGV-04') }, null, 2));
   for (const [name, rows] of [['telemetry.jsonl', telemetry], ['events.jsonl', events], ['route_steps.jsonl', routes]])
     await fs.writeFile(path.join(runtimeDir, name), rows.map(row => JSON.stringify(row)).join('\n') + '\n');
-  const workbook = createWorkbook();
+  const workbook = XLSX.utils.book_new();
   writeSheet(workbook, 'Scenario', ['field', 'value'], [
     { field: 'scenario_id', value: scenario.id }, { field: 'name', value: scenario.label },
     { field: 'description', value: scenario.description }, { field: 'run_id', value: runId },
@@ -197,9 +146,8 @@ for (const scenario of scenarios) {
     payload_kg_before: 120, payload_kg_after: scenario.id === 'cargo_dropped' ? 0 : 120,
     status: 'pending_factory_confirmation', task_status: 'interrupted_awaiting_reassignment'
   }]);
-  workbook.recalculate();
   const output = path.join(outputDir, `${scenario.id}.xlsx`);
-  await saveWorkbook(workbook, output);
+  XLSX.writeFile(workbook, output);
   await fs.rm(`${output}.inspect.ndjson`, { force: true });
   console.log(`${scenario.id}: ${telemetry.length} telemetry, ${events.length} events, ${routes.length} route steps`);
 }

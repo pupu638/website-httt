@@ -1,6 +1,6 @@
 # Quy trình mô phỏng 4 case
 
-Đối chiếu từ mã nguồn `scenario-sandbox.js`, `sandbox-shelf.js`, `incident-lifecycle.js` và các test nghiệp vụ. Bốn case có thể chạy là Cơ bản, Va kệ, Hết pin, Rớt hàng. Va vào người hiện chỉ có dataset tải về.
+Đối chiếu từ mã nguồn `scenario-sandbox.js`, `sandbox-shelf.js`, `incident-lifecycle.js` và các test nghiệp vụ. Bốn case có thể chạy là Cơ bản, Va kệ, Hết pin, Rớt hàng.
 
 ## 1. Vận chuyển cơ bản
 
