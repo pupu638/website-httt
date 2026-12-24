@@ -27,8 +27,7 @@ WEBSITE HTTT/
 │  ├─ task-agv-matching/       # Mô hình ghép task với AGV
 │  └─ incident-prioritization/ # Chèn task sự cố theo trọng số
 ├─ docs/                       # Tài liệu dự án
-├─ package.json
-└─ README.md
+└─ package.json
 ```
 
 ## Quy ước luồng dữ liệu
